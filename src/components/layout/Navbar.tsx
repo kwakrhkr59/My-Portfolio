@@ -64,7 +64,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full backdrop-blur bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800">
+      <header className="sticky top-0 z-40 w-full backdrop-blur bg-background/80 border-b border-line">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 relative">
             <Link href="/" className="flex-shrink-0 flex items-center gap-2.5">
@@ -78,7 +78,7 @@ export default function Navbar() {
               />
               {/* 글자는 공간이 있을 때만 보인다: 모바일과 lg 구간(가운데 메뉴와 겹침)에서는 로고만 남긴다. */}
               <div
-                className="hidden sm:block lg:hidden xl:block text-base xl:text-lg font-bold whitespace-nowrap text-gray-900 dark:text-white w-60 xl:w-64 h-7 overflow-hidden relative"
+                className="hidden sm:block lg:hidden xl:block text-base xl:text-lg font-bold whitespace-nowrap text-foreground w-60 xl:w-64 h-7 overflow-hidden relative"
                 style={{ height: "1.75rem" }}
               >
                 <div
@@ -113,8 +113,8 @@ export default function Navbar() {
                       rel="noopener noreferrer"
                       className={`${
                         pathname === link.path
-                          ? "text-blue-600 dark:text-blue-400"
-                          : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                          ? "text-link"
+                          : "text-foreground-secondary hover:text-link"
                       } transition-colors px-1 py-2`}
                       onClick={(e) => handleExternalLinkClick(e, link.path)}
                       title={t.nav.externalTitle}
@@ -128,8 +128,8 @@ export default function Navbar() {
                       href={link.path}
                       className={`${
                         pathname === link.path
-                          ? "text-blue-600 dark:text-blue-400"
-                          : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                          ? "text-link"
+                          : "text-foreground-secondary hover:text-link"
                       } transition-colors px-1 py-2`}
                     >
                       {t.nav[link.key]}
@@ -143,7 +143,7 @@ export default function Navbar() {
               <div
                 role="group"
                 aria-label={t.nav.switchLabel}
-                className="relative flex items-center h-9 p-1 mr-2 rounded-full bg-gray-400 dark:bg-gray-950"
+                className="relative flex items-center h-9 p-1 mr-2 rounded-full bg-switch"
               >
                 <span
                   aria-hidden
@@ -165,13 +165,13 @@ export default function Navbar() {
                         : "opacity-70 hover:opacity-100"
                     }`}
                   >
-                    <Flag className="w-6 h-4 rounded-[3px] shadow-sm ring-1 ring-black/20 dark:ring-white/25" />
+                    <Flag className="w-6 h-4 rounded-[3px] shadow-sm ring-1 ring-foreground/20" />
                   </button>
                 ))}
               </div>
               {/* 모바일 메뉴 토글 버튼: lg (1024px) 미만에서만 보입니다. */}
               <button
-                className="lg:hidden p-2 rounded-md text-gray-700 dark:text-gray-300"
+                className="lg:hidden p-2 rounded-md text-foreground-secondary"
                 onClick={() => setMobileMenuOpen((v) => !v)}
                 aria-label={t.nav.menuOpen}
               >
@@ -184,7 +184,7 @@ export default function Navbar() {
         {/* 모바일 메뉴: lg (1024px) 미만에서만 보입니다. */}
         {mobileMenuOpen && (
           <div className="lg:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+            <div className="px-2 pt-2 pb-3 space-y-1 border-t border-line bg-background">
               {navLinks.map((link) =>
                 link.external ? (
                   <a
@@ -194,8 +194,8 @@ export default function Navbar() {
                     rel="noopener noreferrer"
                     className={`${
                       pathname === link.path
-                        ? "bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                        ? "bg-primary-soft text-link"
+                        : "text-foreground-secondary hover:bg-muted"
                     } block px-3 py-2 rounded-md text-base font-medium`}
                     onClick={(e) => {
                       handleExternalLinkClick(e, link.path);
@@ -212,8 +212,8 @@ export default function Navbar() {
                     href={link.path}
                     className={`${
                       pathname === link.path
-                        ? "bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                        ? "bg-primary-soft text-link"
+                        : "text-foreground-secondary hover:bg-muted"
                     } block px-3 py-2 rounded-md text-base font-medium`}
                     onClick={() => setMobileMenuOpen(false)}
                   >

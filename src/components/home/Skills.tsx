@@ -38,14 +38,14 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="py-16 md:py-24 bg-slate-50 dark:bg-slate-900"
+      className="py-16 md:py-24 bg-background-subtle"
     >
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <h2 className="text-4xl font-bold text-foreground mb-4 bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
             {t.sections.skills.title}
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-4xl mx-auto break-keep">
+          <p className="text-lg text-foreground-muted max-w-4xl mx-auto break-keep">
             {t.sections.skills.desc}
           </p>
         </div>
@@ -54,13 +54,13 @@ const Skills = () => {
           {skillsData.map(({ category, skills, icon: Icon }, idx) => (
             <div
               key={idx}
-              className="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-lg border border-gray-200 dark:border-slate-700 transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+              className="bg-background p-6 rounded-xl shadow-lg border border-line transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
             >
               <div className="flex flex-col items-center mb-4">
-                <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-3">
-                  <Icon className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+                <div className="w-16 h-16 bg-primary-soft rounded-lg flex items-center justify-center mb-3">
+                  <Icon className="w-8 h-8 text-link" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white text-center">
+                <h3 className="text-xl font-semibold text-foreground text-center">
                   {t.skillCategories[category]}
                 </h3>
               </div>
@@ -68,7 +68,7 @@ const Skills = () => {
                 {skills.map((skill, i) => (
                   <span
                     key={i}
-                    className="px-3 py-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 text-sm rounded-full font-medium border border-gray-200 dark:border-slate-700 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
+                    className="px-3 py-1 bg-muted text-foreground-secondary text-sm rounded-full font-medium border border-line hover:bg-muted-strong transition-colors"
                   >
                     {skill}
                   </span>

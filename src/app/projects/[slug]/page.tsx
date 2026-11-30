@@ -26,13 +26,13 @@ export default async function ProjectDetail(props: any) {
   if (!project) {
     return (
       <PageShell>
-        <div className="text-center text-gray-600 dark:text-gray-400">
+        <div className="text-center text-foreground-muted">
           <p className="mb-6">
             <T k="detail.notFound" />
           </p>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-medium hover:underline"
+            className="inline-flex items-center gap-2 text-link font-medium hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
             <T k="detail.back" />

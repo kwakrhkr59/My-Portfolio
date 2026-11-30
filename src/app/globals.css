@@ -2,22 +2,124 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * 의미 색 토큰. 값은 "R G B" 채널이라 bg-surface/80 같은 투명도 수식어가 동작합니다.
+ * (--*-soft 는 투명도가 들어간 완성된 색이라 수식어를 쓸 수 없습니다.)
+ * 괄호 안은 원래 쓰던 Tailwind 색 이름입니다.
+ */
 :root {
-  --bg-light: #ffffff;
-  --bg-dark: #0f172a;
-  --text-light: #1e293b;
-  --text-dark: #e2e8f0;
-  --primary: #2563eb;
-  --primary-dark: #3b82f6;
-  --secondary: #6366f1;
-  --secondary-dark: #818cf8;
-  --accent: #8b5cf6;
-  --accent-dark: #a78bfa;
+  /* 배경 */
+  --background: 255 255 255; /* white */
+  --background-subtle: 248 250 252; /* slate-50: 섹션 배경 */
+  --background-tint: 239 246 255; /* blue-50: 페이지 그라데이션 끝 */
+  --surface: 255 255 255; /* white: 떠 있는 카드 */
+  --surface-muted: 249 250 251; /* gray-50: 카드 안쪽 박스 */
+  --field: 249 250 251; /* gray-50: 입력창 */
+  --muted: 243 244 246; /* gray-100: 칩, 아이콘 버튼 */
+  --muted-strong: 229 231 235; /* gray-200: 칩 hover, 플레이스홀더 */
+
+  /* 글자 */
+  --foreground: 17 24 39; /* gray-900: 제목 */
+  --foreground-secondary: 55 65 81; /* gray-700: 본문 강조 */
+  --foreground-muted: 75 85 99; /* gray-600: 본문 */
+  --foreground-subtle: 107 114 128; /* gray-500: 메타 정보 */
+
+  /* 테두리 */
+  --line: 229 231 235; /* gray-200 */
+  --line-strong: 229 231 235; /* gray-200: 입력창 */
+  --line-subtle: 243 244 246; /* gray-100 */
+
+  /* 반전(검정 버튼) */
+  --inverse: 17 24 39; /* gray-900 */
+  --inverse-hover: 31 41 55; /* gray-800 */
+  --inverse-foreground: 255 255 255;
+
+  /* 링크·상호작용 */
+  --link: 37 99 235; /* blue-600 */
+  --link-hover: 30 64 175; /* blue-800 */
+  --ring: 59 130 246; /* blue-500 */
+  --switch: 156 163 175; /* gray-400: 언어 토글 트랙 */
+
+  /* 항상 어두운 영역 */
+  --on-dark-muted: 209 213 219; /* gray-300 */
+  --footer: 31 41 55; /* gray-800 */
+
+  /* 옅은 강조 배경 / 그 위 글자 */
+  --primary-soft: rgb(219 234 254); /* blue-100 */
+  --primary-soft-foreground: 30 64 175; /* blue-800 */
+  --accent-soft: rgb(243 232 255); /* purple-100 */
+  --accent-soft-foreground: 107 33 168; /* purple-800 */
+  --success-soft: rgb(240 253 244); /* green-50 */
+  --success-soft-foreground: 22 101 52; /* green-800 */
+  --success-soft-line: 187 247 208; /* green-200 */
+  --warning-soft: rgb(254 249 195); /* yellow-100 */
+  --warning-soft-foreground: 133 77 14; /* yellow-800 */
+  --danger-soft: rgb(254 242 242); /* red-50 */
+  --danger-soft-foreground: 153 27 27; /* red-800 */
+  --danger-soft-line: 254 202 202; /* red-200 */
+  --orange-soft: rgb(255 247 237); /* orange-50 */
+  --orange-soft-foreground: 154 52 18; /* orange-800 */
+  --danger-text: 220 38 38; /* red-600 */
+  --warning-text: 202 138 4; /* yellow-600 */
+
+  /* 스크롤바 */
+  --scrollbar-track: 241 241 241;
+  --scrollbar-thumb: 197 197 197;
+  --scrollbar-thumb-hover: 168 168 168;
+}
+
+.dark {
+  --background: 15 23 42; /* slate-900 */
+  --background-subtle: 15 23 42; /* slate-900 */
+  --background-tint: 30 41 59; /* slate-800 */
+  --surface: 30 41 59; /* slate-800 */
+  --surface-muted: 30 41 59; /* slate-800 */
+  --field: 41 53 72; /* slate-700/50 on slate-800 */
+  --muted: 30 41 59; /* slate-800 */
+  --muted-strong: 51 65 85; /* slate-700 */
+
+  --foreground: 255 255 255;
+  --foreground-secondary: 209 213 219; /* gray-300 */
+  --foreground-muted: 156 163 175; /* gray-400 */
+  --foreground-subtle: 156 163 175; /* gray-400 */
+
+  --line: 51 65 85; /* slate-700 */
+  --line-strong: 71 85 105; /* slate-600 */
+  --line-subtle: 30 41 59; /* slate-800 */
+
+  --inverse: 255 255 255;
+  --inverse-hover: 243 244 246; /* gray-100 */
+  --inverse-foreground: 17 24 39; /* gray-900 */
+
+  --link: 96 165 250; /* blue-400 */
+  --link-hover: 147 197 253; /* blue-300 */
+  --switch: 3 7 18; /* gray-950 */
+
+  --primary-soft: rgb(30 58 138 / 0.3); /* blue-900/30 */
+  --primary-soft-foreground: 147 197 253; /* blue-300 */
+  --accent-soft: rgb(88 28 135 / 0.3); /* purple-900/30 */
+  --accent-soft-foreground: 216 180 254; /* purple-300 */
+  --success-soft: rgb(20 83 45 / 0.2); /* green-900/20 */
+  --success-soft-foreground: 134 239 172; /* green-300 */
+  --success-soft-line: 22 101 52; /* green-800 */
+  --warning-soft: rgb(113 63 18 / 0.3); /* yellow-900/30 */
+  --warning-soft-foreground: 253 224 71; /* yellow-300 */
+  --danger-soft: rgb(127 29 29 / 0.2); /* red-900/20 */
+  --danger-soft-foreground: 248 113 113; /* red-400 */
+  --danger-soft-line: 153 27 27; /* red-800 */
+  --orange-soft: rgb(124 45 18 / 0.2); /* orange-900/20 */
+  --orange-soft-foreground: 253 186 116; /* orange-300 */
+  --danger-text: 248 113 113; /* red-400 */
+  --warning-text: 250 204 21; /* yellow-400 */
+
+  --scrollbar-track: 31 41 55; /* gray-800 */
+  --scrollbar-thumb: 75 85 99; /* gray-600 */
+  --scrollbar-thumb-hover: 107 114 128; /* gray-500 */
 }
 
 @layer base {
   body {
-    @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+    @apply bg-background text-foreground;
   }
 
   h1,
@@ -77,17 +179,14 @@ html {
   width: 12px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  @apply dark:bg-gray-800;
+  background: rgb(var(--scrollbar-track));
 }
 ::-webkit-scrollbar-thumb {
-  background: #c5c5c5;
-  @apply dark:bg-gray-600;
+  background: rgb(var(--scrollbar-thumb));
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
-  @apply dark:bg-gray-500;
+  background: rgb(var(--scrollbar-thumb-hover));
 }
 
 .my-masonry-grid {

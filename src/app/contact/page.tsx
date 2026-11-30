@@ -73,32 +73,32 @@ const ContactPage = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
         <div className="lg:col-span-1">
-          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-gray-200/50 dark:border-slate-700/50 h-full">
+          <div className="bg-surface/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-line/50 h-full">
             <div className="text-center mb-8">
-              <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-accent-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <MessageSquare className="w-10 h-10 text-white" />
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+              <h2 className="text-2xl font-bold text-foreground mb-2">
                 {t.contact.connect}
               </h2>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-foreground-muted">
                 {t.contact.ready}
               </p>
             </div>
 
             <div className="space-y-6">
               <div className="group cursor-pointer">
-                <div className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 dark:bg-slate-700/50 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20 transition-all duration-300">
-                  <div className="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <Mail className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+                <div className="flex items-center gap-4 p-4 rounded-xl bg-field group-hover:bg-primary-soft transition-all duration-300">
+                  <div className="flex-shrink-0 w-12 h-12 bg-primary-soft rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <Mail className="w-6 h-6 text-link" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">
+                    <p className="text-sm text-foreground-subtle font-medium">
                       {t.contact.email}
                     </p>
                     <a
                       href={`mailto:${contactData.email}`}
-                      className="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-medium text-base sm:text-lg break-words"
+                      className="text-foreground hover:text-link transition-colors font-medium text-base sm:text-lg break-words"
                     >
                       {contactData.email}
                     </a>
@@ -106,15 +106,15 @@ const ContactPage = () => {
                 </div>
               </div>
               <div className="group">
-                <div className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 dark:bg-slate-700/50 group-hover:bg-red-50 dark:group-hover:bg-red-900/20 transition-all duration-300">
-                  <div className="flex-shrink-0 w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <MapPin className="w-6 h-6 text-red-600 dark:text-red-400" />
+                <div className="flex items-center gap-4 p-4 rounded-xl bg-field group-hover:bg-danger-soft transition-all duration-300">
+                  <div className="flex-shrink-0 w-12 h-12 bg-danger-soft rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <MapPin className="w-6 h-6 text-danger-text" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">
+                    <p className="text-sm text-foreground-subtle font-medium">
                       {t.contact.location}
                     </p>
-                    <p className="text-gray-900 dark:text-white font-medium text-base sm:text-lg break-words">
+                    <p className="text-foreground font-medium text-base sm:text-lg break-words">
                       {t.contact.locationValue}
                     </p>
                   </div>
@@ -122,8 +122,8 @@ const ContactPage = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-gray-200 dark:border-slate-700">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 text-center">
+            <div className="mt-8 pt-6 border-t border-line">
+              <h3 className="text-lg font-semibold text-foreground mb-4 text-center">
                 {t.contact.follow}
               </h3>
               <div className="flex justify-center space-x-4">
@@ -131,17 +131,17 @@ const ContactPage = () => {
                   href={contactData.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 bg-gray-100 dark:bg-slate-700 rounded-xl flex items-center justify-center hover:bg-gray-900 dark:hover:bg-white group transition-all duration-300 transform hover:scale-110"
+                  className="w-12 h-12 bg-muted dark:bg-muted-strong rounded-xl flex items-center justify-center hover:bg-inverse group transition-all duration-300 transform hover:scale-110"
                 >
-                  <Github className="w-6 h-6 text-gray-700 dark:text-gray-300 group-hover:text-white dark:group-hover:text-gray-900 transition-colors" />
+                  <Github className="w-6 h-6 text-foreground-secondary group-hover:text-inverse-foreground transition-colors" />
                 </a>
                 <a
                   href={contactData.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center hover:bg-blue-600 group transition-all duration-300 transform hover:scale-110"
+                  className="w-12 h-12 bg-primary-soft rounded-xl flex items-center justify-center hover:bg-primary-600 group transition-all duration-300 transform hover:scale-110"
                 >
-                  <Linkedin className="w-6 h-6 text-blue-600 dark:text-blue-400 group-hover:text-white transition-colors" />
+                  <Linkedin className="w-6 h-6 text-link group-hover:text-white transition-colors" />
                 </a>
               </div>
             </div>
@@ -149,12 +149,12 @@ const ContactPage = () => {
         </div>
 
         <div className="lg:col-span-2">
-          <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-gray-200/50 dark:border-slate-700/50">
+          <div className="bg-surface/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-line/50">
             <div className="mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              <h2 className="text-3xl font-bold text-foreground mb-2">
                 {t.contact.sendTitle}
               </h2>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-foreground-muted">
                 {t.contact.sendDesc}
               </p>
             </div>
@@ -164,7 +164,7 @@ const ContactPage = () => {
                 <div className="relative">
                   <label
                     htmlFor="name"
-                    className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+                    className="block text-sm font-semibold text-foreground-secondary mb-2"
                   >
                     {t.contact.name}
                   </label>
@@ -172,8 +172,8 @@ const ContactPage = () => {
                     <User
                       className={`absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 transition-colors duration-200 ${
                         focusedField === "name"
-                          ? "text-blue-600"
-                          : "text-gray-400"
+                          ? "text-link"
+                          : "text-foreground-subtle"
                       }`}
                     />
                     <input
@@ -185,7 +185,7 @@ const ContactPage = () => {
                       onFocus={() => setFocusedField("name")}
                       onBlur={() => setFocusedField(null)}
                       required
-                      className="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-slate-700/50 border border-gray-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-gray-900 dark:text-white transition-all duration-200"
+                      className="w-full pl-11 pr-4 py-3 bg-field border border-line-strong rounded-xl focus:ring-2 focus:ring-ring focus:border-transparent outline-none text-foreground transition-all duration-200"
                       placeholder={t.contact.namePlaceholder}
                     />
                   </div>
@@ -194,7 +194,7 @@ const ContactPage = () => {
                 <div className="relative">
                   <label
                     htmlFor="email"
-                    className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+                    className="block text-sm font-semibold text-foreground-secondary mb-2"
                   >
                     {t.contact.yourEmail}
                   </label>
@@ -202,8 +202,8 @@ const ContactPage = () => {
                     <AtSign
                       className={`absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 transition-colors duration-200 ${
                         focusedField === "email"
-                          ? "text-blue-600"
-                          : "text-gray-400"
+                          ? "text-link"
+                          : "text-foreground-subtle"
                       }`}
                     />
                     <input
@@ -215,7 +215,7 @@ const ContactPage = () => {
                       onFocus={() => setFocusedField("email")}
                       onBlur={() => setFocusedField(null)}
                       required
-                      className="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-slate-700/50 border border-gray-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-gray-900 dark:text-white transition-all duration-200"
+                      className="w-full pl-11 pr-4 py-3 bg-field border border-line-strong rounded-xl focus:ring-2 focus:ring-ring focus:border-transparent outline-none text-foreground transition-all duration-200"
                       placeholder={t.contact.emailPlaceholder}
                     />
                   </div>
@@ -225,7 +225,7 @@ const ContactPage = () => {
               <div className="relative">
                 <label
                   htmlFor="subject"
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+                  className="block text-sm font-semibold text-foreground-secondary mb-2"
                 >
                   {t.contact.subject}
                 </label>
@@ -233,8 +233,8 @@ const ContactPage = () => {
                   <FileText
                     className={`absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 transition-colors duration-200 ${
                       focusedField === "subject"
-                        ? "text-blue-600"
-                        : "text-gray-400"
+                        ? "text-link"
+                        : "text-foreground-subtle"
                     }`}
                   />
                   <input
@@ -246,7 +246,7 @@ const ContactPage = () => {
                     onFocus={() => setFocusedField("subject")}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-slate-700/50 border border-gray-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-gray-900 dark:text-white transition-all duration-200"
+                    className="w-full pl-11 pr-4 py-3 bg-field border border-line-strong rounded-xl focus:ring-2 focus:ring-ring focus:border-transparent outline-none text-foreground transition-all duration-200"
                     placeholder={t.contact.subjectPlaceholder}
                   />
                 </div>
@@ -255,7 +255,7 @@ const ContactPage = () => {
               <div className="relative">
                 <label
                   htmlFor="message"
-                  className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+                  className="block text-sm font-semibold text-foreground-secondary mb-2"
                 >
                   {t.contact.message}
                 </label>
@@ -263,8 +263,8 @@ const ContactPage = () => {
                   <MessageSquare
                     className={`absolute left-3 top-3 w-5 h-5 transition-colors duration-200 ${
                       focusedField === "message"
-                        ? "text-blue-600"
-                        : "text-gray-400"
+                        ? "text-link"
+                        : "text-foreground-subtle"
                     }`}
                   />
                   <textarea
@@ -276,7 +276,7 @@ const ContactPage = () => {
                     onFocus={() => setFocusedField("message")}
                     onBlur={() => setFocusedField(null)}
                     required
-                    className="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-slate-700/50 border border-gray-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-gray-900 dark:text-white resize-none transition-all duration-200"
+                    className="w-full pl-11 pr-4 py-3 bg-field border border-line-strong rounded-xl focus:ring-2 focus:ring-ring focus:border-transparent outline-none text-foreground resize-none transition-all duration-200"
                     placeholder={t.contact.messagePlaceholder}
                   />
                 </div>
@@ -285,7 +285,7 @@ const ContactPage = () => {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-primary-600 to-accent-600 hover:from-primary-700 hover:to-accent-700 text-white rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
               >
                 {status === "sending" ? (
                   <>
@@ -301,16 +301,16 @@ const ContactPage = () => {
               </button>
 
               {status === "success" && (
-                <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl">
-                  <p className="text-green-800 dark:text-green-400 text-center font-medium">
+                <div className="p-4 bg-success-soft border border-success-soft-line rounded-xl">
+                  <p className="text-success-soft-foreground text-center font-medium">
                     {t.contact.success}
                   </p>
                 </div>
               )}
 
               {status === "error" && (
-                <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl">
-                  <p className="text-red-800 dark:text-red-400 text-center font-medium">
+                <div className="p-4 bg-danger-soft border border-danger-soft-line rounded-xl">
+                  <p className="text-danger-soft-foreground text-center font-medium">
                     {t.contact.error}
                   </p>
                 </div>

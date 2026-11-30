@@ -41,11 +41,11 @@ export default function ProjectPreview() {
 
   if (loading) {
     return (
-      <section id="projects" className="py-20 bg-gray-50">
+      <section id="projects" className="py-20 bg-background-subtle">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">{t.sections.loadingProjects}</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-secondary-600 mx-auto"></div>
+            <p className="mt-4 text-foreground-muted">{t.sections.loadingProjects}</p>
           </div>
         </div>
       </section>
@@ -54,10 +54,10 @@ export default function ProjectPreview() {
 
   if (error) {
     return (
-      <section id="projects" className="py-20 bg-gray-50">
+      <section id="projects" className="py-20 bg-background-subtle">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center">
-            <div className="text-red-600 mb-4">
+            <div className="text-danger-text mb-4">
               <svg
                 className="w-12 h-12 mx-auto"
                 fill="none"
@@ -72,10 +72,10 @@ export default function ProjectPreview() {
                 />
               </svg>
             </div>
-            <p className="text-gray-800">{t.projectPreview.error}</p>
+            <p className="text-foreground">{t.projectPreview.error}</p>
             <button
               onClick={() => window.location.reload()}
-              className="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
+              className="mt-4 px-4 py-2 bg-secondary-600 text-white rounded-lg hover:bg-secondary-700"
             >
               {t.projectPreview.retry}
             </button>
@@ -87,13 +87,13 @@ export default function ProjectPreview() {
 
   if (!projects || projects.length === 0) {
     return (
-      <section id="projects" className="py-20 bg-gray-50">
+      <section id="projects" className="py-20 bg-background-subtle">
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">
             {t.sections.projects.title}
           </h2>
           <div className="text-center">
-            <div className="text-gray-400 mb-4">
+            <div className="text-foreground-subtle mb-4">
               <svg
                 className="w-16 h-16 mx-auto"
                 fill="none"
@@ -108,8 +108,8 @@ export default function ProjectPreview() {
                 />
               </svg>
             </div>
-            <p className="text-gray-600 text-lg">{t.projectPreview.empty}</p>
-            <p className="text-gray-500 mt-2">{t.projectPreview.emptyHint}</p>
+            <p className="text-foreground-muted text-lg">{t.projectPreview.empty}</p>
+            <p className="text-foreground-subtle mt-2">{t.projectPreview.emptyHint}</p>
           </div>
         </div>
       </section>
@@ -119,14 +119,14 @@ export default function ProjectPreview() {
   return (
     <section
       id="projects"
-      className="py-16 md:py-24 bg-slate-50 dark:bg-slate-900"
+      className="py-16 md:py-24 bg-background-subtle"
     >
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent leading-tight">
+          <h2 className="text-4xl font-bold text-foreground mb-4 bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent leading-tight">
             {t.sections.projects.title}
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-4xl mx-auto break-keep">
+          <p className="text-lg text-foreground-muted max-w-4xl mx-auto break-keep">
             {t.sections.projects.desc}
           </p>
         </div>
@@ -168,8 +168,8 @@ export default function ProjectPreview() {
             ))}
           </Swiper>
 
-          <div className="swiper-button-prev !w-12 !h-12 !mt-0 !top-1/2 !-translate-y-1/2 !-right-3 !rounded-full !transition-all after:!text-indigo-600 after:!text-xl after:!font-bold"></div>
-          <div className="swiper-button-next !w-12 !h-12 !mt-0 !top-1/2 !-translate-y-1/2 !-right-3 !rounded-full !transition-all after:!text-indigo-600 after:!text-xl after:!font-bold"></div>
+          <div className="swiper-button-prev !w-12 !h-12 !mt-0 !top-1/2 !-translate-y-1/2 !-right-3 !rounded-full !transition-all after:!text-secondary-600 after:!text-xl after:!font-bold"></div>
+          <div className="swiper-button-next !w-12 !h-12 !mt-0 !top-1/2 !-translate-y-1/2 !-right-3 !rounded-full !transition-all after:!text-secondary-600 after:!text-xl after:!font-bold"></div>
         </div>
 
         <div className="text-center mt-10">
@@ -177,7 +177,7 @@ export default function ProjectPreview() {
             href="https://github.com/kwakrhkr59"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-200 font-medium"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-secondary-600 text-white rounded-lg hover:bg-secondary-700 transition-colors duration-200 font-medium"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
               <path

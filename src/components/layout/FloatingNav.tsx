@@ -65,10 +65,10 @@ const FloatingNav: React.FC<FloatingNavProps> = ({ show }) => {
         }
         ${
           isHovered
-            ? "bg-white/90 dark:bg-zinc-900/90"
-            : "bg-white/30 dark:bg-zinc-800/30"
+            ? "bg-background/90"
+            : "bg-surface/30"
         }
-        backdrop-blur-lg border-zinc-300 dark:border-zinc-700`}
+        backdrop-blur-lg border-line`}
       >
         <ul className="flex flex-col py-4 relative">
           {navItems.map((item, index) => {
@@ -79,8 +79,8 @@ const FloatingNav: React.FC<FloatingNavProps> = ({ show }) => {
               <li key={index} className="relative">
                 <a
                   href={item.href}
-                  className={`flex items-center px-4 py-3 text-gray-800 dark:text-gray-200
-                    hover:text-blue-500 hover:bg-gray-100 dark:hover:bg-zinc-700/50
+                  className={`flex items-center px-4 py-3 text-foreground
+                    hover:text-primary-500 hover:bg-muted
                     transition-all duration-200 ${
                       isHovered ? "justify-start space-x-3" : "justify-center"
                     }`}
@@ -99,7 +99,7 @@ const FloatingNav: React.FC<FloatingNavProps> = ({ show }) => {
 
                 <span
                   className={`absolute left-0 top-0 h-full w-1 rounded-full transition-all duration-300
-                    ${isActive ? "bg-blue-500" : "bg-transparent"}`}
+                    ${isActive ? "bg-primary-500" : "bg-transparent"}`}
                 />
               </li>
             );
@@ -108,7 +108,7 @@ const FloatingNav: React.FC<FloatingNavProps> = ({ show }) => {
       </nav>
 
       {!isHovered && (
-        <div className="absolute right-2 top-1/2 transform -translate-y-1/2 w-1 h-16 bg-zinc-400/40 rounded-full" />
+        <div className="absolute right-2 top-1/2 transform -translate-y-1/2 w-1 h-16 bg-foreground-subtle/40 rounded-full" />
       )}
     </div>
   );

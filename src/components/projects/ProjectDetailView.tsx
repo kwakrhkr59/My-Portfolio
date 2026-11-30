@@ -22,18 +22,10 @@ import { T } from "@/components/layout/T";
 import { localize } from "@/lib/i18n/localize";
 import { formatPeriod } from "@/lib/i18n/format";
 import { Project } from "@/types/project";
-
-const gradients = [
-  "from-purple-500 to-pink-500",
-  "from-blue-500 to-cyan-500",
-  "from-green-500 to-teal-500",
-  "from-orange-500 to-red-500",
-  "from-indigo-500 to-purple-500",
-  "from-pink-500 to-rose-500",
-];
+import { pickCardGradient } from "@/lib/colors";
 
 const cardClass =
-  "bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-gray-200 dark:border-slate-700";
+  "bg-surface rounded-xl shadow-lg border border-line";
 
 function SectionCard({
   title,
@@ -46,7 +38,7 @@ function SectionCard({
 }) {
   return (
     <div className={`${cardClass} p-6 md:p-8`}>
-      <h2 className="text-xl md:text-2xl font-bold mb-4 flex items-center gap-3 text-gray-900 dark:text-white">
+      <h2 className="text-xl md:text-2xl font-bold mb-4 flex items-center gap-3 text-foreground">
         {icon}
         {title}
       </h2>
@@ -66,7 +58,7 @@ function SideCard({
 }) {
   return (
     <div className={`${cardClass} p-6`}>
-      <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-gray-900 dark:text-white">
+      <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-foreground">
         {icon}
         {title}
       </h3>
@@ -85,7 +77,7 @@ export default function ProjectDetailView({
 
   const Icon =
     project.type && project.type.includes("Research") ? FlaskConical : Code;
-  const gradient = gradients[project.id.charCodeAt(0) % gradients.length];
+  const gradient = pickCardGradient(project.id);
 
   // 대표 이미지는 파일 이름 규칙으로 찾는다: /images/projects/{slug}-desktop.png, {slug}-mobile.png
   // 파일이 없으면 아래 그라디언트 배경과 아이콘이 대신 보인다.
@@ -131,7 +123,7 @@ export default function ProjectDetailView({
     null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800">
+    <div className="min-h-screen bg-gradient-to-br from-background-subtle to-background-tint">
       <section
         className={`relative w-full overflow-hidden bg-gradient-to-r ${gradient} md:flex md:min-h-[16rem] md:aspect-[3840/580] ${
           coverFailed ? "flex min-h-[18rem]" : ""
@@ -207,9 +199,9 @@ export default function ProjectDetailView({
             <div className="lg:col-span-2 space-y-8">
               <SectionCard
                 title={<T k="detail.overview" />}
-                icon={<FileText className="w-6 h-6 text-blue-500" />}
+                icon={<FileText className="w-6 h-6 text-primary-500" />}
               >
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                <p className="text-foreground-muted leading-relaxed">
                   {project.details || project.summary || (
                     <T k="detail.noDescription" />
                   )}
@@ -219,9 +211,9 @@ export default function ProjectDetailView({
               {project.goal && (
                 <SectionCard
                   title={<T k="detail.goal" />}
-                  icon={<Lightbulb className="w-6 h-6 text-yellow-500" />}
+                  icon={<Lightbulb className="w-6 h-6 text-warning-500" />}
                 >
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-foreground-muted leading-relaxed">
                     {project.goal}
                   </p>
                 </SectionCard>
@@ -230,15 +222,15 @@ export default function ProjectDetailView({
               {project.features && project.features.length > 0 && (
                 <SectionCard
                   title={<T k="detail.keyFeatures" />}
-                  icon={<ListTodo className="w-6 h-6 text-purple-500" />}
+                  icon={<ListTodo className="w-6 h-6 text-accent-500" />}
                 >
                   <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {project.features.map((feature: string, idx: number) => (
                       <li key={idx} className="flex items-start gap-3">
-                        <div className="flex-shrink-0 h-6 w-6 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mt-0.5">
-                          <div className="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400" />
+                        <div className="flex-shrink-0 h-6 w-6 rounded-full bg-primary-soft flex items-center justify-center mt-0.5">
+                          <div className="h-2 w-2 rounded-full bg-link" />
                         </div>
-                        <span className="text-gray-600 dark:text-gray-400">
+                        <span className="text-foreground-muted">
                           {feature}
                         </span>
                       </li>
@@ -252,7 +244,7 @@ export default function ProjectDetailView({
                   title={<T k="detail.challenges" />}
                   icon={<Wrench className="w-6 h-6 text-orange-500" />}
                 >
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-foreground-muted leading-relaxed">
                     {project.challenges}
                   </p>
                 </SectionCard>
@@ -261,9 +253,9 @@ export default function ProjectDetailView({
               {project.results && (
                 <SectionCard
                   title={<T k="detail.results" />}
-                  icon={<Trophy className="w-6 h-6 text-green-500" />}
+                  icon={<Trophy className="w-6 h-6 text-success-500" />}
                 >
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-foreground-muted leading-relaxed">
                     {project.results}
                   </p>
                 </SectionCard>
@@ -274,13 +266,13 @@ export default function ProjectDetailView({
               {project.stack && project.stack.length > 0 && (
                 <SideCard
                   title={<T k="detail.technologies" />}
-                  icon={<Wrench className="w-5 h-5 text-blue-500" />}
+                  icon={<Wrench className="w-5 h-5 text-primary-500" />}
                 >
                   <div className="flex flex-wrap gap-2">
                     {project.stack.map((tech: string, idx: number) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-md border border-gray-200 dark:border-slate-600"
+                        className="px-3 py-1 bg-muted dark:bg-muted-strong text-foreground-secondary text-sm font-medium rounded-md border border-line-strong"
                       >
                         {tech}
                       </span>
@@ -292,15 +284,15 @@ export default function ProjectDetailView({
               {project.team && project.team.length > 0 && (
                 <SideCard
                   title={<T k="detail.team" />}
-                  icon={<Users className="w-5 h-5 text-purple-500" />}
+                  icon={<Users className="w-5 h-5 text-accent-500" />}
                 >
                   <ul className="space-y-3">
                     {project.team.map((member: string, idx: number) => (
                       <li key={idx} className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-white text-sm font-semibold">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-r from-primary-500 to-accent-500 flex items-center justify-center text-white text-sm font-semibold">
                           {member.charAt(0)}
                         </div>
-                        <span className="text-gray-600 dark:text-gray-400">
+                        <span className="text-foreground-muted">
                           {member}
                         </span>
                       </li>
@@ -317,7 +309,7 @@ export default function ProjectDetailView({
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-sm transition-colors shadow-md"
+                        className="flex items-center gap-3 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-semibold text-sm transition-colors shadow-md"
                       >
                         <ExternalLink className="w-4 h-4" />
                         <T k="detail.visit" />
@@ -328,7 +320,7 @@ export default function ProjectDetailView({
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 px-4 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 rounded-lg font-semibold text-sm transition-colors shadow-md"
+                        className="flex items-center gap-3 px-4 py-2 bg-inverse hover:bg-inverse-hover text-inverse-foreground rounded-lg font-semibold text-sm transition-colors shadow-md"
                       >
                         <Github className="w-4 h-4" />
                         <T k="detail.github" />
@@ -339,15 +331,15 @@ export default function ProjectDetailView({
               )}
 
               <div className={`${cardClass} p-6 text-center`}>
-                <h3 className="text-lg font-bold mb-2 text-gray-900 dark:text-white">
+                <h3 className="text-lg font-bold mb-2 text-foreground">
                   <T k="detail.questions" />
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                <p className="text-foreground-muted text-sm mb-4">
                   <T k="detail.questionsDesc" />
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-block w-full py-2 px-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-lg transition-all shadow-md"
+                  className="inline-block w-full py-2 px-4 bg-gradient-to-r from-primary-600 to-accent-600 hover:from-primary-700 hover:to-accent-700 text-white font-semibold rounded-lg transition-all shadow-md"
                 >
                   <T k="detail.contactMe" />
                 </Link>

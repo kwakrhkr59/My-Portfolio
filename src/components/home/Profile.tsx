@@ -17,11 +17,11 @@ const Profile = () => {
   return (
     <section
       id="about"
-      className="py-16 md:py-24 bg-slate-50 dark:bg-slate-900"
+      className="py-16 md:py-24 bg-background-subtle"
     >
       <div className="container mx-auto px-4 text-center">
-        <div className="bg-white dark:bg-slate-800 rounded-xl p-8 shadow-lg border border-gray-200 dark:border-slate-700 max-w-2xl mx-auto transform transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
-          <div className="relative w-36 h-36 mx-auto mb-6 rounded-full overflow-hidden border-4 border-blue-500 dark:border-purple-500 shadow-lg">
+        <div className="bg-surface rounded-xl p-8 shadow-lg border border-line max-w-2xl mx-auto transform transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+          <div className="relative w-36 h-36 mx-auto mb-6 rounded-full overflow-hidden border-4 border-primary-500 dark:border-accent-500 shadow-lg">
             {profileData.imageUrl ? (
               <Image
                 src={profileData.imageUrl}
@@ -31,26 +31,26 @@ const Profile = () => {
                 height={500}
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-gray-200 dark:bg-slate-700 text-gray-500 dark:text-gray-400">
+              <div className="w-full h-full flex items-center justify-center bg-muted-strong text-foreground-subtle">
                 <User className="w-16 h-16" />
               </div>
             )}
-            <div className="absolute inset-0 rounded-full ring-2 ring-blue-300 dark:ring-purple-700 animate-pulse-slow"></div>
+            <div className="absolute inset-0 rounded-full ring-2 ring-primary-300 dark:ring-accent-700 animate-pulse-slow"></div>
           </div>
 
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent leading-tight">
+          <h1 className="text-4xl font-bold text-foreground mb-2 bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent leading-tight">
             {t.profile.name}
           </h1>
-          <p className="text-xl text-gray-700 dark:text-gray-300 mb-2">
+          <p className="text-xl text-foreground-secondary mb-2">
             {t.profile.role}
           </p>
-          <p className="text-md text-gray-600 dark:text-gray-400 mb-4">
+          <p className="text-md text-foreground-muted mb-4">
             {t.profile.university}
           </p>
-          <p className="text-lg italic text-gray-800 dark:text-gray-200 mb-6 max-w-lg mx-auto">
+          <p className="text-lg italic text-foreground mb-6 max-w-lg mx-auto">
             &quot;{t.profile.tagline}&quot;
           </p>
-          <p className="text-base text-gray-600 dark:text-gray-400 mb-8 leading-relaxed max-w-lg mx-auto whitespace-pre-line">
+          <p className="text-base text-foreground-muted mb-8 leading-relaxed max-w-lg mx-auto whitespace-pre-line">
             {t.profile.description}
           </p>
 
@@ -59,7 +59,7 @@ const Profile = () => {
               <a
                 href={profileData.cv}
                 download
-                className="inline-flex items-center gap-2 px-8 py-3 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 shadow-md"
+                className="inline-flex items-center gap-2 px-8 py-3 bg-inverse hover:bg-inverse-hover text-inverse-foreground rounded-lg font-medium transition-all duration-300 transform hover:scale-105 shadow-md"
               >
                 <FileText className="w-5 h-5" />
                 {t.profile.cv}
@@ -68,14 +68,14 @@ const Profile = () => {
           )}
 
           {/* Social Links */}
-          <div className="flex justify-center space-x-6 text-gray-700 dark:text-gray-300 mt-8">
+          <div className="flex justify-center space-x-6 text-foreground-secondary mt-8">
             {profileData.email && (
               <a
                 href={`mailto:${profileData.email}`}
                 aria-label="Email"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transform transition-all duration-200 hover:scale-110 hover:text-blue-600 dark:hover:text-blue-400"
+                className="transform transition-all duration-200 hover:scale-110 hover:text-link"
               >
                 <Mail className="w-8 h-8" />
               </a>
@@ -86,7 +86,7 @@ const Profile = () => {
                 aria-label="GitHub"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transform transition-all duration-200 hover:scale-110 hover:text-gray-900 dark:hover:text-white"
+                className="transform transition-all duration-200 hover:scale-110 hover:text-foreground"
               >
                 <Github className="w-8 h-8" />
               </a>
@@ -97,7 +97,7 @@ const Profile = () => {
                 aria-label="LinkedIn"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transform transition-all duration-200 hover:scale-110 hover:text-blue-700 dark:hover:text-blue-500"
+                className="transform transition-all duration-200 hover:scale-110 hover:text-link-hover"
               >
                 <Linkedin className="w-8 h-8" />
               </a>

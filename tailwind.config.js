@@ -1,26 +1,86 @@
+const colors = require("tailwindcss/colors");
+
+// 색은 두 단계로 관리합니다.
+// 1) 팔레트: 브랜드·상태 색의 원본 스케일. 색상 자체를 바꾸려면 여기만 고치면 됩니다.
+// 2) 의미 토큰: src/app/globals.css 의 CSS 변수. 라이트/다크 값이 거기서 정해지므로
+//    컴포넌트에서는 dark: 접두사 없이 bg-surface, text-foreground 처럼 씁니다.
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   darkMode: "class",
   content: [
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/lib/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
       colors: {
-        light: "#ffffff",
-        dark: "#0f172a",
-        primary: {
-          DEFAULT: "#2563eb",
-          dark: "#3b82f6",
+        // ── 팔레트 ─────────────────────────────
+        primary: colors.blue,
+        secondary: colors.indigo,
+        accent: colors.purple,
+        success: colors.green,
+        warning: colors.yellow,
+        danger: colors.red,
+        neutral: colors.gray,
+
+        // ── 의미 토큰 (globals.css) ────────────
+        background: {
+          DEFAULT: token("background"),
+          subtle: token("background-subtle"),
+          tint: token("background-tint"),
         },
-        secondary: {
-          DEFAULT: "#6366f1",
-          dark: "#818cf8",
+        surface: {
+          DEFAULT: token("surface"),
+          muted: token("surface-muted"),
         },
-        accent: {
-          DEFAULT: "#8b5cf6",
-          dark: "#a78bfa",
+        field: token("field"),
+        muted: {
+          DEFAULT: token("muted"),
+          strong: token("muted-strong"),
+          foreground: token("foreground-muted"),
         },
+        foreground: {
+          DEFAULT: token("foreground"),
+          secondary: token("foreground-secondary"),
+          muted: token("foreground-muted"),
+          subtle: token("foreground-subtle"),
+        },
+        line: {
+          DEFAULT: token("line"),
+          strong: token("line-strong"),
+          subtle: token("line-subtle"),
+        },
+        inverse: {
+          DEFAULT: token("inverse"),
+          hover: token("inverse-hover"),
+          foreground: token("inverse-foreground"),
+        },
+        link: {
+          DEFAULT: token("link"),
+          hover: token("link-hover"),
+        },
+        switch: token("switch"),
+        ring: token("ring"),
+        // 항상 어두운 배경(히어로, 푸터, 커버 이미지) 위의 글자
+        "on-dark-muted": token("on-dark-muted"),
+        footer: token("footer"),
+        // 옅은 강조 배경 + 그 위 글자
+        "primary-soft": { DEFAULT: "var(--primary-soft)", foreground: token("primary-soft-foreground") },
+        "accent-soft": { DEFAULT: "var(--accent-soft)", foreground: token("accent-soft-foreground") },
+        "success-soft": { DEFAULT: "var(--success-soft)", foreground: token("success-soft-foreground"), line: token("success-soft-line") },
+        "warning-soft": { DEFAULT: "var(--warning-soft)", foreground: token("warning-soft-foreground") },
+        "danger-soft": { DEFAULT: "var(--danger-soft)", foreground: token("danger-soft-foreground"), line: token("danger-soft-line") },
+        "orange-soft": { DEFAULT: "var(--orange-soft)", foreground: token("orange-soft-foreground") },
+        "danger-text": token("danger-text"),
+        "warning-text": token("warning-text"),
+
+        // shadcn/ui 컴포넌트(src/components/ui)가 기대하는 이름
+        popover: { DEFAULT: token("surface"), foreground: token("foreground") },
+      },
+      borderColor: {
+        DEFAULT: token("line"),
       },
       fontFamily: {
         sans: [

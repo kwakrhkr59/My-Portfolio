@@ -21,6 +21,7 @@ import { Experience } from "@/types/experience";
 import { useLang } from "@/components/layout/LanguageProvider";
 import { localize } from "@/lib/i18n/localize";
 import { formatPeriod } from "@/lib/i18n/format";
+import { GRADIENT } from "@/lib/colors";
 import {
   Sheet,
   SheetContent,
@@ -32,15 +33,15 @@ import {
 const typeGradient = (type: string) => {
   switch (type) {
     case "Bootcamp":
-      return "from-blue-500 to-cyan-500";
+      return GRADIENT.blue;
     case "Research":
-      return "from-purple-500 to-pink-500";
+      return GRADIENT.violet;
     case "Internship":
-      return "from-green-500 to-teal-500";
+      return GRADIENT.green;
     case "Project":
-      return "from-orange-500 to-red-500";
+      return GRADIENT.orange;
     default:
-      return "from-gray-500 to-gray-600";
+      return GRADIENT.neutral;
   }
 };
 
@@ -91,7 +92,7 @@ function DetailSection({
 }) {
   return (
     <div className="mb-6">
-      <h4 className="text-lg font-bold text-gray-800 dark:text-gray-200 mb-3 flex items-center gap-2">
+      <h4 className="text-lg font-bold text-foreground mb-3 flex items-center gap-2">
         {icon}
         {title}
       </h4>
@@ -110,9 +111,9 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
     <div className="mt-6">
       <DetailSection
         title={t.timeline.summary}
-        icon={<Lightbulb className="w-5 h-5 text-yellow-500" />}
+        icon={<Lightbulb className="w-5 h-5 text-warning-500" />}
       >
-        <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+        <p className="text-foreground-muted leading-relaxed">
           {experience.description}
         </p>
       </DetailSection>
@@ -120,15 +121,15 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
       {responsibilities.length > 0 && (
         <DetailSection
           title={t.timeline.responsibilities}
-          icon={<Target className="w-5 h-5 text-blue-500" />}
+          icon={<Target className="w-5 h-5 text-primary-500" />}
         >
           <ul className="space-y-2">
             {responsibilities.map((item, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2 text-gray-600 dark:text-gray-400"
+                className="flex items-start gap-2 text-foreground-muted"
               >
-                <CheckCircle className="w-4 h-4 text-green-500 mt-1 flex-shrink-0" />
+                <CheckCircle className="w-4 h-4 text-success-500 mt-1 flex-shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
@@ -139,13 +140,13 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
       {achievements.length > 0 && (
         <DetailSection
           title={t.timeline.achievements}
-          icon={<Award className="w-5 h-5 text-purple-500" />}
+          icon={<Award className="w-5 h-5 text-accent-500" />}
         >
           <ul className="space-y-2">
             {achievements.map((item, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2 text-gray-600 dark:text-gray-400"
+                className="flex items-start gap-2 text-foreground-muted"
               >
                 <TrendingUp className="w-4 h-4 text-orange-500 mt-1 flex-shrink-0" />
                 <span>{item}</span>
@@ -161,7 +162,7 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
             {features.map((item, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 rounded-md font-medium border border-gray-200 dark:border-slate-700 text-sm"
+                className="px-3 py-1 bg-muted text-foreground-secondary rounded-md font-medium border border-line text-sm"
               >
                 {item}
               </span>
@@ -176,7 +177,7 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
             {skills.map((item, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-md font-medium text-sm"
+                className="px-3 py-1 bg-accent-soft text-accent-soft-foreground rounded-md font-medium text-sm"
               >
                 {item}
               </span>
@@ -188,13 +189,13 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
       {projects && projects.length > 0 && (
         <DetailSection
           title={t.timeline.projects}
-          icon={<Code className="w-5 h-5 text-green-500" />}
+          icon={<Code className="w-5 h-5 text-success-500" />}
         >
           <ul className="space-y-2">
             {projects.map((project, idx) => (
               <li
                 key={idx}
-                className="bg-gray-50 dark:bg-slate-800 rounded-lg p-3 text-gray-700 dark:text-gray-300 text-sm border border-gray-200 dark:border-slate-700"
+                className="bg-surface-muted rounded-lg p-3 text-foreground-secondary text-sm border border-line"
               >
                 <span className="font-semibold">{project.title}: </span>
                 <span>{project.summary}</span>
@@ -211,7 +212,7 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
               href={links.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-sm transition-colors shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-semibold text-sm transition-colors shadow-md"
             >
               <ExternalLink className="w-4 h-4" />
               {t.timeline.website}
@@ -222,7 +223,7 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
               href={links.certificate}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold text-sm transition-colors shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-2 bg-success-600 hover:bg-success-700 text-white rounded-lg font-semibold text-sm transition-colors shadow-md"
             >
               <Award className="w-4 h-4" />
               {t.timeline.certificate}
@@ -233,7 +234,7 @@ function ExperienceDetail({ experience }: { experience: Experience }) {
               href={links.portfolio}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold text-sm transition-colors shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-2 bg-accent-600 hover:bg-accent-700 text-white rounded-lg font-semibold text-sm transition-colors shadow-md"
             >
               <FolderOpen className="w-4 h-4" />
               {t.timeline.portfolio}
@@ -263,11 +264,11 @@ function TimelineItem({
 
   return (
     <li className="relative pl-12 md:pl-16 pb-10 last:pb-0">
-      <div className="absolute left-0 top-1 w-8 h-8 md:w-10 md:h-10 -translate-x-1/2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center shadow-md ring-4 ring-slate-50 dark:ring-slate-900">
+      <div className="absolute left-0 top-1 w-8 h-8 md:w-10 md:h-10 -translate-x-1/2 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full flex items-center justify-center shadow-md ring-4 ring-background-subtle">
         <Icon className="w-4 h-4 md:w-5 md:h-5 text-white" />
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-5 md:p-6 shadow-lg border border-gray-200 dark:border-slate-700">
+      <div className="bg-surface rounded-xl p-5 md:p-6 shadow-lg border border-line">
         <span
           className={`inline-block px-3 py-1 bg-gradient-to-r ${typeGradient(
             experience.type,
@@ -275,32 +276,32 @@ function TimelineItem({
         >
           {experience.type}
         </span>
-        <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2 leading-tight">
+        <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-tight">
           {experience.title}
         </h3>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-gray-600 dark:text-gray-400 text-sm mb-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-foreground-muted text-sm mb-3">
           <div className="flex items-center gap-1">
-            <Building className="w-4 h-4 text-blue-500" />
+            <Building className="w-4 h-4 text-primary-500" />
             <span className="font-semibold">{experience.organization}</span>
           </div>
           <div className="flex items-center gap-1">
-            <Calendar className="w-4 h-4 text-green-500" />
+            <Calendar className="w-4 h-4 text-success-500" />
             <span>{period}</span>
           </div>
           {experience.location && (
             <div className="flex items-center gap-1">
-              <MapPin className="w-4 h-4 text-red-500" />
+              <MapPin className="w-4 h-4 text-danger-500" />
               <span>{experience.location}</span>
             </div>
           )}
         </div>
-        <p className="text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3">
+        <p className="text-foreground-muted leading-relaxed line-clamp-3">
           {experience.description}
         </p>
         <button
           type="button"
           onClick={onOpen}
-          className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
+          className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-link hover:text-link-hover transition-colors"
         >
           {t.timeline.more}
           <ChevronRight className="w-4 h-4" />
@@ -325,13 +326,13 @@ export default function ExperienceTimeline({
       <div className="relative max-w-3xl mx-auto pl-4 md:pl-5">
         <div
           aria-hidden
-          className="absolute left-4 md:left-5 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 to-purple-500 opacity-40"
+          className="absolute left-4 md:left-5 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 to-accent-500 opacity-40"
         />
         {groups.map(([year, items]) => (
           <section key={year} className="relative mb-12 last:mb-0">
             <div className="relative mb-6 pl-12 md:pl-16">
-              <span className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white dark:bg-slate-900 border-4 border-purple-500" />
-              <span className="inline-block px-4 py-1 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold text-lg">
+              <span className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-background border-4 border-accent-500" />
+              <span className="inline-block px-4 py-1 rounded-full bg-inverse text-inverse-foreground font-bold text-lg">
                 {year}
               </span>
             </div>
@@ -354,15 +355,15 @@ export default function ExperienceTimeline({
       >
         <SheetContent
           side="right"
-          className="w-full sm:max-w-xl overflow-y-auto bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-700"
+          className="w-full sm:max-w-xl overflow-y-auto bg-background border-line"
         >
           {selected && (
             <>
               <SheetHeader>
-                <SheetTitle className="text-2xl font-bold text-gray-900 dark:text-white pr-6">
+                <SheetTitle className="text-2xl font-bold text-foreground pr-6">
                   {selected.title}
                 </SheetTitle>
-                <SheetDescription className="text-gray-600 dark:text-gray-400">
+                <SheetDescription className="text-foreground-muted">
                   {selected.organization} ·{" "}
                   {formatPeriod(
                     selected.start,

@@ -22,7 +22,7 @@ const contactLinks = [
 
 const Footer = () => {
   return (
-    <footer className="py-8 bg-gray-800 text-white">
+    <footer className="py-8 bg-footer text-white">
       <div className="max-w-6xl mx-auto px-4 text-center">
         <div className="flex justify-center space-x-5 text-xl mb-4">
           {contactLinks.map(({ href, label, icon: Icon }) => (
@@ -32,7 +32,7 @@ const Footer = () => {
               aria-label={label}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-300 hover:text-white"
+              className="text-on-dark-muted hover:text-white"
             >
               <Icon />
             </a>
