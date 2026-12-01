@@ -99,7 +99,7 @@ export const ProjectsPageCard: React.FC<ProjectCardProps> = ({
         </div>
 
         <div className="p-6">
-          <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-accent-600 group-hover:to-pink-600 group-hover:bg-clip-text transition-all duration-300 line-clamp-2">
+          <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-primary-600 group-hover:to-accent-500 group-hover:bg-clip-text transition-all duration-300 line-clamp-2">
             {project.title}
           </h3>
 
@@ -219,13 +219,13 @@ export const ProjectsPageCard: React.FC<ProjectCardProps> = ({
           )}
 
           <div className="relative z-10">
-            <button className="w-full py-3 bg-gradient-to-r from-inverse to-inverse-hover text-inverse-foreground rounded-xl font-medium text-sm hover:shadow-lg transform hover:scale-[1.02] transition-all duration-200 group-hover:from-accent-600 group-hover:to-pink-600 group-hover:text-white">
+            <button className="w-full py-3 bg-gradient-to-r from-inverse to-inverse-hover text-inverse-foreground rounded-xl font-medium text-sm hover:shadow-lg transform hover:scale-[1.02] transition-all duration-200 group-hover:from-primary-600 group-hover:to-accent-500 group-hover:text-white">
               {t.projectCard.explore}
             </button>
           </div>
         </div>
 
-        <div className="absolute inset-0 bg-gradient-to-r from-accent-500/0 to-pink-500/0 group-hover:from-accent-500/5 group-hover:to-pink-500/5 transition-all duration-300 pointer-events-none rounded-2xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-500/0 to-accent-500/0 group-hover:from-primary-500/5 group-hover:to-accent-500/5 transition-all duration-300 pointer-events-none rounded-2xl"></div>
       </div>
     </Link>
   );

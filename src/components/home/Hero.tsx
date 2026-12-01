@@ -7,7 +7,7 @@ const HeroSection = ({ onScroll }: { onScroll: () => void }) => {
   const { t } = useLang();
 
   return (
-    <section className="h-screen flex items-center justify-center bg-gradient-to-br from-primary-900 via-accent-900 to-secondary-900 text-white px-4">
+    <section className="h-screen flex items-center justify-center bg-gradient-to-br from-secondary-900 via-primary-800 to-accent-700 text-white px-4">
       <div className="text-center space-y-10 max-w-5xl">
         <div className="space-y-6">
           <h1 className="text-5xl md:text-7xl font-bold animate-fade-in">

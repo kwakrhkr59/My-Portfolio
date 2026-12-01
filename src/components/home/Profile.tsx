@@ -38,7 +38,7 @@ const Profile = () => {
             <div className="absolute inset-0 rounded-full ring-2 ring-primary-300 dark:ring-accent-700 animate-pulse-slow"></div>
           </div>
 
-          <h1 className="text-4xl font-bold text-foreground mb-2 bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent leading-tight">
+          <h1 className="text-4xl font-bold text-foreground mb-2 bg-gradient-to-r from-brand to-brand-end bg-clip-text text-transparent leading-tight">
             {t.profile.name}
           </h1>
           <p className="text-xl text-foreground-secondary mb-2">

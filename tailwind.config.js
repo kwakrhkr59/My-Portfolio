@@ -17,9 +17,10 @@ module.exports = {
     extend: {
       colors: {
         // ── 팔레트 ─────────────────────────────
-        primary: colors.blue,
-        secondary: colors.indigo,
-        accent: colors.purple,
+        // 청량한 하늘색 계열 (VS Code 하늘색 #9CDCFE 는 다크 모드 링크색으로 globals.css 에 있음)
+        primary: colors.sky,
+        secondary: colors.blue,
+        accent: colors.cyan,
         success: colors.green,
         warning: colors.yellow,
         danger: colors.red,
@@ -56,6 +57,11 @@ module.exports = {
           DEFAULT: token("inverse"),
           hover: token("inverse-hover"),
           foreground: token("inverse-foreground"),
+        },
+        // 그라데이션 제목 글자
+        brand: {
+          DEFAULT: token("brand"),
+          end: token("brand-end"),
         },
         link: {
           DEFAULT: token("link"),

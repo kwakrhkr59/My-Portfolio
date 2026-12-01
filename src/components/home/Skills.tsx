@@ -42,7 +42,7 @@ const Skills = () => {
     >
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-foreground mb-4 bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+          <h2 className="text-4xl font-bold text-foreground mb-4 bg-gradient-to-r from-brand to-brand-end bg-clip-text text-transparent">
             {t.sections.skills.title}
           </h2>
           <p className="text-lg text-foreground-muted max-w-4xl mx-auto break-keep">
