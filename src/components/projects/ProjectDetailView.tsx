@@ -90,8 +90,11 @@ export default function ProjectDetailView({
   }, []);
   const coverBase = `/images/projects/${project.slug}`;
   // 이미지 위에 제목, 유형, 기간을 얹는다. 이미지 왼쪽 약 40%는 비어 있어서 그 자리에 글자가 놓인다.
-  // 데스크톱은 영역을 가득 채우고 왼쪽 15% 기준으로 잘리며, 모바일은 이미지를 자르지 않고 보여 준 뒤 그 아래에 글자를 둔다.
-  // 데스크톱(md 이상)은 영역 비율을 3840:580 으로 고정하되, 내용이 더 길면 그만큼 늘어난다.
+  // 이미지는 영역을 가득 채우고(넘치는 부분은 잘림) 그 위에 어두운 그라데이션과 글자를 얹는다.
+  // 데스크톱(md 이상)은 영역 비율을 최소 3840:580(=15.104vw)으로 잡고 왼쪽 15% 기준으로 자른다.
+  // (aspect-ratio 는 overflow-hidden 과 함께 쓰면 내용이 길어도 늘어나지 않아 min-height 로 대신한다.)
+  // 모바일은 영역이 이미지보다 세로로 길어 양옆이 잘리므로, 그림이 있는 오른쪽을 기준으로 자른다.
+  // 어느 쪽이든 내용이 더 길면 영역이 그만큼 늘어난다.
   // width/height 는 로딩 전 자리를 잡기 위한 대략적인 값이다.
   const coverCommon = {
     alt: `${project.title} cover`,
@@ -99,7 +102,7 @@ export default function ProjectDetailView({
     quality: 85,
     loading: "eager" as const,
     className:
-      "block w-full h-auto md:absolute md:inset-0 md:h-full md:object-cover md:object-[15%_50%]",
+      "absolute inset-0 w-full h-full object-cover object-[75%_50%] md:object-[15%_50%]",
   };
   const desktopCover = getImageProps({
     ...coverCommon,
@@ -109,6 +112,8 @@ export default function ProjectDetailView({
   });
   const mobileCover = getImageProps({
     ...coverCommon,
+    // 모바일에서는 세로에 맞춰 확대되므로 화면 폭보다 훨씬 넓게 그려진다.
+    sizes: "200vw",
     src: `${coverBase}-mobile.png`,
     width: 1940,
     height: 600,
@@ -125,15 +130,14 @@ export default function ProjectDetailView({
   return (
     <div className="min-h-screen bg-gradient-to-br from-background-subtle to-background-tint">
       <section
-        className={`relative w-full overflow-hidden bg-gradient-to-r ${gradient} md:flex md:min-h-[16rem] md:aspect-[3840/580] ${
-          coverFailed ? "flex min-h-[18rem]" : ""
-        }`}
+        className={`relative w-full overflow-hidden bg-gradient-to-r ${gradient} flex min-h-[18rem] md:min-h-[max(16rem,15.104vw)]`}
       >
         {!coverFailed ? (
           <picture>
             <source
               media="(min-width: 768px)"
               srcSet={desktopCover.props.srcSet}
+              sizes="100vw"
               width={3840}
               height={580}
             />
@@ -151,11 +155,7 @@ export default function ProjectDetailView({
             className="absolute right-8 md:right-24 top-1/2 -translate-y-1/2 w-40 h-40 md:w-64 md:h-64 text-white/20"
           />
         )}
-        <div
-          className={`absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10 ${
-            coverFailed ? "" : "hidden md:block"
-          }`}
-        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10" />
 
         <div className="relative container mx-auto px-4 py-6 md:py-8 flex flex-col justify-between gap-8 md:gap-0">
           <div className="max-w-6xl mx-auto w-full">
